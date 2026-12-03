@@ -1,0 +1,6 @@
+# Proxy reverso com HTTPS automático (Let's Encrypt) na frente do app.
+# O domínio vem da variável DOMINIO (padrão: ia.krzjzaniack.com.br). Precisa das portas 80 e 443 liberadas no firewall da VM.
+{$DOMINIO:ia.krzjzaniack.com.br} {
+	encode gzip
+	reverse_proxy ia-app:8080
+}

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistente de Aluguéis</title>
+<title>Assistente de Campanhas Bancárias</title>
 <style>
-  :root { --verde: #064e3b; --fundo: #f3f4f6; --usuario: #d1fae5; --agente: #ffffff; }
+  :root { --verde: #1e3a8a; --fundo: #f3f4f6; --usuario: #dbeafe; --agente: #ffffff; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--fundo); color: #111; display: flex; flex-direction: column; height: 100vh; }
   header { background: var(--verde); color: #fff; padding: 12px 16px; }
@@ -21,17 +21,21 @@
   input { flex: 1; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
   button { background: var(--verde); color: #fff; border: 0; border-radius: 8px; padding: 0 18px; font-size: 1rem; cursor: pointer; }
   button:disabled { opacity: .5; cursor: wait; }
+  #exemplos { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; background: #fff; }
+  #exemplos button { background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; border-radius: 999px; padding: 4px 10px; font-size: .8rem; }
+  .pensando { align-self: flex-start; color: #555; font-size: .85rem; font-style: italic; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Assistente de Aluguéis</h1>
-  <p>Pergunte sobre os dados ou peça uma estimativa de aluguel.</p>
+  <h1>🏦 Assistente de Campanhas Bancárias</h1>
+  <p>Bank Marketing: pergunte sobre os 11.162 clientes do dataset ou peça a chance de um cliente aderir ao depósito a prazo.</p>
 </header>
 <main id="mensagens" aria-live="polite"></main>
 <div style="text-align:center;padding:4px;background:#fff"><button id="nova" type="button" style="background:#e5e7eb;color:#111;padding:6px 14px">🧹 Nova conversa</button></div>
+<div id="exemplos" aria-label="Exemplos de perguntas"></div>
 <form id="form">
-  <input id="entrada" autocomplete="off" maxlength="1000" placeholder="Ex.: Qual bairro tem o aluguel médio mais alto?" required>
+  <input id="entrada" autocomplete="off" maxlength="1000" placeholder="Ex.: Qual profissão tem a maior taxa de adesão?" required>
   <button id="enviar">Enviar</button>
 </form>
 <script>
@@ -55,7 +59,26 @@
     caixa.scrollTop = caixa.scrollHeight;
   }
 
-  const BOAS_VINDAS = "Olá! Posso responder perguntas sobre o dataset de aluguéis ou estimar o aluguel de um imóvel.";
+  const BOAS_VINDAS = "Olá! Posso responder perguntas sobre o dataset Bank Marketing (clientes de um banco contatados por telefone) "
+    + "ou estimar se um cliente vai aderir ao depósito a prazo. Para uma previsão, informe: idade, saldo médio em euros, "
+    + "quantos contatos nesta campanha, dia e mês do contato, se tem financiamento imobiliário, o meio de contato "
+    + "(celular, telefone fixo ou desconhecido) e o resultado da campanha anterior (sucesso, fracasso, outro ou sem campanha anterior).";
+  const EXEMPLOS = [
+    "Qual a taxa de adesão geral?",
+    "Qual profissão adere mais ao depósito?",
+    "Qual o saldo médio de quem tem mais de 60 anos?",
+    "Cliente de 35 anos, saldo de 1500 euros, 2 contatos, contatado por celular em 15 de maio, com financiamento imobiliário e sem campanha anterior. Ele vai aderir?",
+    "Esse modelo é confiável?"
+  ];
+  const exemplos = document.getElementById("exemplos");
+  for (const ex of EXEMPLOS) {                 // exemplos clicáveis (além do kit)
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = ex.length > 48 ? ex.slice(0, 45) + "..." : ex;
+    b.title = ex;
+    b.addEventListener("click", () => { entrada.value = ex; entrada.focus(); });
+    exemplos.appendChild(b);
+  }
   mostrar(BOAS_VINDAS, "model");
   document.getElementById("nova").addEventListener("click", () => {   // esquece a conversa anterior
     historico.length = 0;
@@ -70,6 +93,11 @@
     mostrar(texto, "user");
     entrada.value = "";
     botao.disabled = true;
+    const aviso = document.createElement("div");      // aviso de espera (o servidor pode estar acordando)
+    aviso.className = "pensando";
+    aviso.textContent = "Pensando... (se o servidor estava parado, a primeira resposta pode demorar um pouco)";
+    caixa.appendChild(aviso);
+    caixa.scrollTop = caixa.scrollHeight;
     try {
       const limite = new AbortController();
       const relogio = setTimeout(() => limite.abort(), 55000);      // desiste depois de 55 s
@@ -87,6 +115,7 @@
     } catch (e) {
       mostrar("⚠️ " + (e.name === "AbortError" ? "O servidor demorou demais. Se o app estava dormindo, tente de novo." : e.message), "erro");
     } finally {
+      aviso.remove();
       botao.disabled = false;
       entrada.focus();
     }

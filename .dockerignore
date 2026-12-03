@@ -1,0 +1,9 @@
+.env
+.git
+venv/
+.venv/
+__pycache__/
+*.pyc
+contexto/
+dados/bank_original.csv
+versao_streamlit/
