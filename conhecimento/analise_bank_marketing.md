@@ -27,6 +27,8 @@ Depósito a prazo é uma aplicação em que o cliente deixa um valor parado no b
 - faixa_etaria e faixa_saldo: agrupamentos criados a partir de idade e saldo, só para facilitar perguntas por faixa.
 
 ## Principais achados da análise exploratória
+- Qual característica mais influencia a adesão (o que mais faz um cliente aderir ao depósito)? Segundo a análise, o resultado da campanha anterior é o atributo mais informativo: quem teve sucesso na campanha anterior aderiu em 91,3% dos casos, contra 40,7% de quem não teve campanha anterior. Em seguida vêm o meio de contato (54,3% no celular contra 22,6% com contato desconhecido) e o mês do contato (de 90,91% em dezembro, com só 110 clientes, a 32,75% em maio, o mês com mais contatos). Ter financiamento imobiliário reduz a adesão (36,64% contra 57,03% de quem não tem).
+- A duração da ligação é a variável com a maior correlação com a adesão (r = 0,452), mas não é uma resposta válida para "o que mais influencia": é vazamento de dados, porque só é conhecida depois que o cliente já decidiu. Por isso ela foi removida do modelo.
 - As classes são quase balanceadas: 5.289 clientes aderiram (47,38%) e 5.873 não aderiram (52,62%). Por isso a acurácia é uma métrica legítima neste problema e não foi preciso usar reamostragem.
 - O resultado da campanha anterior é o atributo mais informativo: clientes cuja campanha anterior terminou em sucesso aderiram em 91,3% dos casos, contra 40,7% dos clientes sem campanha anterior.
 - O meio de contato também separa bem as classes: a taxa de adesão é 54,3% no celular, 50,4% no telefone fixo e apenas 22,6% quando o meio de contato é desconhecido.

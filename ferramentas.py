@@ -405,9 +405,26 @@ def fatos_do_dataset() -> list[str]:
         taxa = sim.groupby(DF[col]).agg(["mean", "size"]).sort_values("mean", ascending=False)
         fatos.append(f"Taxa de adesão por '{col}' ({DESCRICAO_COLUNAS.get(col, col)}), da maior para a menor: "
                      + "; ".join(f"{k}: {_pct(v['mean'])} de {int(v['size'])} clientes" for k, v in taxa.iterrows()) + ".")
-    corr = DF[COLUNAS_NUMERICAS_DF].corrwith(sim.astype(int)).sort_values(key=abs, ascending=False)
-    fatos.append(f"Qual variável numérica mais influencia a adesão? Correlação (r) com '{ALVO}' = '{POSITIVA}': "
-                 + "; ".join(f"{k} r = {v:.3f}" for k, v in corr.items() if pd.notna(v)) + ".")
+    # o que mais influencia: a duração da ligação fica FORA do ranking (vazamento de dados, não entra no modelo)
+    vazamento = "duracao_ligacao_s"
+    corr = DF[COLUNAS_NUMERICAS_DF].corrwith(sim.astype(int)).drop(vazamento).sort_values(key=abs, ascending=False)
+    fatos.append(f"Qual variável numérica mais influencia a adesão? Correlação (r) com '{ALVO}' = '{POSITIVA}', "
+                 f"sem contar a duração da ligação: "
+                 + "; ".join(f"{k} r = {v:.3f}" for k, v in corr.items() if pd.notna(v))
+                 + ". Nenhuma numérica tem correlação forte: o sinal está mais nos atributos de texto.")
+    r_dur = float(DF[vazamento].corr(sim.astype(int)))
+    fatos.append(f"A duração da ligação tem a maior correlação com a adesão (r = {r_dur:.3f}), mas é vazamento de dados: "
+                 f"só é conhecida depois que a ligação termina, quando o cliente já decidiu. Por isso NÃO é a resposta "
+                 f"para 'o que mais influencia' e não entra no modelo.")
+    categoricas = [c for c in CATEGORICAS] + [c for c in COLUNAS_TEXTO_DF if c not in CATEGORICAS + [ALVO]]
+    amplitude = {}
+    for col in categoricas:
+        taxa = sim.groupby(DF[col]).mean()
+        amplitude[col] = (taxa.idxmax(), taxa.max(), taxa.idxmin(), taxa.min())
+    ordem = sorted(amplitude.items(), key=lambda kv: kv[1][1] - kv[1][3], reverse=True)
+    fatos.append("Qual característica mais influencia a adesão? Atributos de texto ordenados pela diferença entre a "
+                 "maior e a menor taxa de adesão das suas categorias: "
+                 + "; ".join(f"{c}: de {_pct(mx)} ({kmx}) a {_pct(mn)} ({kmn})" for c, (kmx, mx, kmn, mn) in ordem) + ".")
     return fatos
 
 
