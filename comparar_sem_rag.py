@@ -15,10 +15,11 @@ from google.genai import types  # noqa: E402
 import agente  # noqa: E402
 
 PERGUNTAS = [
-    "Qual bairro tem o aluguel médio mais alto?",
-    "Qual a média de aluguel do dataset?",
-    "Quanto custa um apartamento de 80 m², 2 quartos e 1 vaga no Centro?",
-    "Qual variável mais influencia o aluguel?",
+    "Qual a taxa de adesão ao depósito a prazo no dataset?",
+    "Qual profissão tem a maior taxa de adesão?",
+    "Um cliente de 35 anos, saldo de 1500 euros, 2 contatos nesta campanha, contatado por celular em 15 de maio, "
+    "com financiamento imobiliário e sem campanha anterior vai aderir?",
+    "Qual variável mais influencia a adesão?",
     "Esse modelo é confiável?",
 ]
 

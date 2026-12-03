@@ -28,4 +28,19 @@ for pergunta in ["qual variável mais influencia?", "o modelo é confiável?", "
     print("  ", pergunta, "->", [(t["similaridade"], t["trecho"][:60]) for t in RECUPERADOR.buscar(pergunta)])
 print("9. Verificação OK  :", verificar(f"Métricas: {list(F.METRICAS.values())[1]}".replace(".", ","), {"m": F.METRICAS}, []))
 print("10. Verificação FALHA:", verificar("O valor é 9.999,00", {"previsao_do_modelo": p}, []))
-print("11. Teste do ERRO de domínio: escrevam aqui um caso IMPOSSÍVEL do seu domínio e confiram que vira erro.")
+erros_dominio = F.preparar({**exemplo, "idade": "150", "dia_contato": "31", "mes_contato": "fevereiro"})[1]
+print("11. Erro de domínio (idade 150, 31 de fevereiro):", erros_dominio)
+assert len(erros_dominio) == 2, erros_dominio
+alerta = F.preparar({**exemplo, "saldo": "500000"})[2]
+print("12. Alerta (saldo 500.000, fora da faixa):", alerta)
+assert alerta and not F.preparar({**exemplo, "saldo": "500000"})[1]
+natural = F.preparar({"idade": "quarenta", "saldo": "2 mil euros", "contatos_campanha": "dois", "dia_contato": "15",
+                      "financiamento_imobiliario": "não tem", "tipo_contato": "via celular", "mes_contato": "mai",
+                      "resultado_campanha_anterior": "nunca"})
+print("13. Linguagem natural:", natural)
+assert not natural[1] and natural[0]["idade"] == 40 and natural[0]["saldo"] == 2000 and natural[0]["mes_contato"] == "maio"
+filtrado = F.estatisticas("aderiu", "", {"coluna": "idade", "operador": ">", "valor": "60"})
+print("14. Consulta com filtro:", filtrado)
+assert filtrado["registros_considerados"] == int((F.DF.idade > 60).sum())
+assert F.conferir_transformacao()["ok"]
+print("TODOS OS TESTES PASSARAM")

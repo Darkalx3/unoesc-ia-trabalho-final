@@ -76,8 +76,11 @@ def _esquema_interpretacao() -> dict:
                           "required": list(F.ATRIBUTOS)},
             "consulta": {"type": "object",
                          "properties": {"coluna": {"type": "string", "enum": F.COLUNAS_CONSULTA},
-                                        "agrupar_por": {"type": "string", "enum": [""] + F.AGRUPAMENTOS}},
-                         "required": ["coluna", "agrupar_por"]},
+                                        "agrupar_por": {"type": "string", "enum": [""] + F.AGRUPAMENTOS},
+                                        "filtro_coluna": {"type": "string", "enum": [""] + list(F.DF.columns)},
+                                        "filtro_operador": {"type": "string", "enum": F.OPERADORES},
+                                        "filtro_valor": {"type": "string"}},
+                         "required": ["coluna", "agrupar_por", "filtro_coluna", "filtro_operador", "filtro_valor"]},
             "busca": {"type": "string"},
         },
         "required": ["intencao", "atributos", "consulta", "busca"],
@@ -92,7 +95,7 @@ def interpretar(mensagem: str, historico: list[dict]) -> dict:
     # .replace (e não .format) para o prompt poder ter exemplos com { } sem quebrar
     sistema = ((PROMPTS / "interpretar.md").read_text(encoding="utf-8")
                .replace("{atributos}", descricao)
-               .replace("{colunas}", ", ".join(F.COLUNAS_CONSULTA))
+               .replace("{colunas}", "\n".join(f"- {c}: {F.DESCRICAO_COLUNAS.get(c, c)}" for c in F.COLUNAS_CONSULTA))
                .replace("{agrupamentos}", ", ".join(F.AGRUPAMENTOS) or "(nenhum)"))
     bruto = _gemini(sistema, _conversa(historico, mensagem), _esquema_interpretacao())
     try:
@@ -185,8 +188,12 @@ def responder(mensagem: str, historico: list[dict]) -> dict:
     if intencao == "dados":
         c = info["consulta"]
         if c.get("coluna"):
-            contexto["estatisticas"] = F.estatisticas(c["coluna"], c.get("agrupar_por", ""))
-            etapas.append(f"estatísticas: {c['coluna']}" + (f" por {c['agrupar_por']}" if c.get("agrupar_por") else ""))
+            filtro = {"coluna": c.get("filtro_coluna", ""), "operador": c.get("filtro_operador", ""),
+                      "valor": c.get("filtro_valor", "")}
+            contexto["estatisticas"] = F.estatisticas(c["coluna"], c.get("agrupar_por", ""), filtro)
+            etapas.append(f"estatísticas: {c['coluna']}" + (f" por {c['agrupar_por']}" if c.get("agrupar_por") else "")
+                          + (f" com filtro {contexto['estatisticas']['filtro_aplicado']}"
+                             if contexto["estatisticas"].get("filtro_aplicado") else ""))
 
     # "essa previsão faz sentido?" (explicação) com todos os dados também roda o modelo e os casos
     precisa_prever = intencao == "previsao" or (intencao == "explicacao" and not F.faltando(info["atributos"]))
