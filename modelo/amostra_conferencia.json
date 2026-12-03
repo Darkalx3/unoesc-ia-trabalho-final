@@ -1,47 +1,72 @@
 [
  {
   "entrada": {
-   "area_m2": 56.0,
-   "quartos": 1,
-   "vagas": 2,
-   "bairro": "Passo dos Fortes"
+   "idade": 32,
+   "saldo": 393,
+   "contatos_campanha": 2,
+   "dia_contato": 28,
+   "financiamento_imobiliario": "não",
+   "tipo_contato": "celular",
+   "mes_contato": "janeiro",
+   "resultado_campanha_anterior": "sem campanha anterior"
   },
-  "previsao_no_treino": 1809.959532771386
+  "previsao_no_treino": "não",
+  "probabilidade_sim_no_treino": 0.3192467197076819
  },
  {
   "entrada": {
-   "area_m2": 66.0,
-   "quartos": 4,
-   "vagas": 2,
-   "bairro": "Centro"
+   "idade": 36,
+   "saldo": 376,
+   "contatos_campanha": 1,
+   "dia_contato": 13,
+   "financiamento_imobiliario": "não",
+   "tipo_contato": "celular",
+   "mes_contato": "agosto",
+   "resultado_campanha_anterior": "sem campanha anterior"
   },
-  "previsao_no_treino": 3564.6527382257773
+  "previsao_no_treino": "não",
+  "probabilidade_sim_no_treino": 0.3844721756544525
  },
  {
   "entrada": {
-   "area_m2": 31.0,
-   "quartos": 3,
-   "vagas": 1,
-   "bairro": "Centro"
+   "idade": 52,
+   "saldo": 722,
+   "contatos_campanha": 2,
+   "dia_contato": 26,
+   "financiamento_imobiliario": "não",
+   "tipo_contato": "celular",
+   "mes_contato": "outubro",
+   "resultado_campanha_anterior": "fracasso"
   },
-  "previsao_no_treino": 1414.0
+  "previsao_no_treino": "sim",
+  "probabilidade_sim_no_treino": 0.8899540431749259
  },
  {
   "entrada": {
-   "area_m2": 200.0,
-   "quartos": 1,
-   "vagas": 1,
-   "bairro": "Centro"
+   "idade": 35,
+   "saldo": -202,
+   "contatos_campanha": 3,
+   "dia_contato": 20,
+   "financiamento_imobiliario": "sim",
+   "tipo_contato": "desconhecido",
+   "mes_contato": "maio",
+   "resultado_campanha_anterior": "sem campanha anterior"
   },
-  "previsao_no_treino": 5467.677301813407
+  "previsao_no_treino": "não",
+  "probabilidade_sim_no_treino": 0.19318298949833732
  },
  {
   "entrada": {
-   "area_m2": 198.0,
-   "quartos": 1,
-   "vagas": 0,
-   "bairro": "Jardim Itália"
+   "idade": 41,
+   "saldo": -190,
+   "contatos_campanha": 3,
+   "dia_contato": 29,
+   "financiamento_imobiliario": "não",
+   "tipo_contato": "celular",
+   "mes_contato": "julho",
+   "resultado_campanha_anterior": "sem campanha anterior"
   },
-  "previsao_no_treino": 4535.45239184054
+  "previsao_no_treino": "não",
+  "probabilidade_sim_no_treino": 0.24277648667309343
  }
 ]

@@ -1,6 +1,32 @@
 {
-  "modelo": "KNN (k=7, weights=distance)",
-  "r2_teste": 0.944,
-  "mae_teste": 247.5,
+  "modelo": "MLPClassifier (rede neural) com (100,) neurônios, ativação relu, alpha 0.001",
+  "atributos_usados": [
+    "idade",
+    "saldo",
+    "contatos_campanha",
+    "dia_contato",
+    "financiamento_imobiliario",
+    "tipo_contato",
+    "mes_contato",
+    "resultado_campanha_anterior"
+  ],
+  "acuracia_teste": 0.7331,
+  "f1_teste": 0.6789,
+  "auc_teste": 0.7854,
+  "precisao_teste": 0.7895,
+  "sensibilidade_teste": 0.5955,
+  "especificidade_teste": 0.857,
+  "auc_validacao_cruzada": 0.7855,
+  "matriz_confusao_teste": {
+    "verdadeiros_negativos": 1007,
+    "falsos_positivos": 168,
+    "falsos_negativos": 428,
+    "verdadeiros_positivos": 630
+  },
+  "limiar_de_decisao": 0.5,
+  "amostras_treino": 8929,
+  "amostras_teste": 2233,
+  "auc_teste_regressao_logistica_mesmos_atributos": 0.7513,
+  "auc_teste_mlp_trabalho_anterior_16_atributos": 0.771,
   "sklearn_version": "1.9.1"
 }
